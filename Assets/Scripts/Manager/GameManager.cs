@@ -5,10 +5,13 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
-
     public int PlayerOneScore { get; private set; }
     public int PlayerTwoScore { get; private set; }
     public int WinningScore = 10;
+
+    public GameContext Context { get; private set; }
+
+    [SerializeField] private UIManager uiManager;
 
     public event Action OnScoreChanged;
     public event Action OnGameOver;
@@ -25,6 +28,22 @@ public class GameManager : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
+    }
+
+    private void Start()
+    {
+        InitializeContext();
+    }
+
+    private void InitializeContext()
+    {
+        Ball ball = FindFirstObjectByType<Ball>();
+
+        var players = FindObjectsByType<Player>(FindObjectsSortMode.None);
+        Player p1 = System.Array.Find<Player>(players, p => p.IsPlayerOne);
+        Player p2 = System.Array.Find<Player>(players, p => p.IsPlayerTwo);
+
+        Context = new GameContext(this, uiManager, ball, p1, p2);
     }
 
     public void AddScore(int playerIndex)
