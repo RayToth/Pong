@@ -4,12 +4,15 @@ using UnityEngine;
 
 public class Ball : MonoBehaviour
 {
+    public int LastPlayerIndex { get; private set; } = -1;
+
     [SerializeField] private float baseSpeed = 5f;
     private float currentSpeed;
 
     private Rigidbody2D rb;
 
     private Vector3 startPosition;
+
 
     private void Awake()
     {
@@ -55,6 +58,11 @@ public class Ball : MonoBehaviour
     private void ResetPosition()
     {
         gameObject.transform.position = startPosition;
+    }
+
+    public void SetLastPlayer(int playerIndex)
+    {
+        LastPlayerIndex = playerIndex;
     }
 
     private void OnNewRound()

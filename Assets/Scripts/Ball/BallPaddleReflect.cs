@@ -19,6 +19,12 @@ public class BallPaddleReflect : MonoBehaviour
         if (!other.gameObject.CompareTag("PlayerOne") &&
             !other.gameObject.CompareTag("PlayerTwo")) return;
 
+        // Set last player before calculating bounce
+        if (other.CompareTag("PlayerOne"))
+            ball.SetLastPlayer(1);
+        else if (other.CompareTag("PlayerTwo"))
+            ball.SetLastPlayer(2);
+
         // Get paddle info
         float paddleY = other.transform.position.y;
         float paddleHeight = other.bounds.size.y;
