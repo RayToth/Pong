@@ -15,6 +15,8 @@ public class GameContext
         PlayerTwo = playerTwo;
     }
 
+    // PlayerOne index is: 1
+    // PlayerTwo index is: 2
     public Player GetPlayer(int playerIndex)
     {
         return playerIndex == 1 ? PlayerOne : PlayerTwo;
